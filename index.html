@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Грузинський хліб — Свіжа випічка</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <a href="/" class="logo">
+      <img src="logo.svg" alt="Грузинський хліб">
+    </a>
+    
+    <nav>
+      <ul>
+        <li><a href="#news">Новини</a></li>
+        <li><a href="#products">Асортимент</a></li>
+        <li><a href="#about">Про нас</a></li>
+        <li><a href="#locations">Локації</a></li>
+      </ul>
+    </nav>
+  
+    <div class="header-buttons">
+      <a href="tel:+380638896145" class="btn phone-btn">📞 +38 (063) 889‑61‑45</a>
+      <a href="#partner" class="btn partner-btn">Стати партнером</a>
+      <a href="#cart-section" class="cart-link">🛒 Кошик: <span class="cart-count">0</span></a>
+    </div>
+  </header>
+
+<!-- HERO / БАНЕР -->
+<section class="hero">
+  <h1>Свіжа грузинська випічка</h1>
+  <p>Лаваш, хачапурі, кубдарі та солодощі — щойно з печі</p>
+  <button class="btn">Отримати презентацію</button>
+  <div class="stats">
+    <div class="stat"><h2>22</h2><p>Міста</p></div>
+    <div class="stat"><h2>57</h2><p>Точок</p></div>
+    <div class="stat"><h2>25</h2><p>Франчайзі</p></div>
+    <div class="stat"><h2>10 000+</h2><p>Клієнтів щодня</p></div>
+  </div>
+</section>
+
+<!-- НОВИНИ -->
+<section id="news">
+  <h2>Що нового?</h2>
+  <div class="news-list">
+    <div class="news-item">
+      <h3>Відкриття у Тернополі</h3>
+      <p>“Вправна Ніно” тепер у ТЦ “Сільпо”!</p>
+    </div>
+    <div class="news-item">
+      <h3>Свіжий хліб щодня</h3>
+      <p>Дякуємо нашим клієнтам за довіру!</p>
+    </div>
+  </div>
+  <button class="btn">Більше новин</button>
+</section>
+
+<!-- ПРО НАС -->
+<section id="about">
+  <h2>Про нашу пекарню</h2>
+  <p>Традиційна грузинська випічка за старовинними рецептами. Лаваш, хачапурі, кубдарі, листкова випічка та солодощі щодня свіжими. Всі пекарі працюють відкрито, щоб ви бачили процес приготування.</p>
+</section>
+
+<!-- КАТАЛОГ -->
+<section id="products">
+  <h2>Асортимент</h2>
+  <div class="catalog">
+
+    <div class="product">
+      <img src="lavash-z-syrom--384x384-removebg-preview.png" alt="Лаваш з сиром">
+      <h3>Лаваш з сиром</h3>
+      <p>Свіжий імеретинський сир у хрусткому лаваші</p>
+      <p class="price">60 грн</p>
+      <button class="btn" onclick="addToCart(1,'Лаваш з сиром',60,'lavash-z-syrom--384x384-removebg-preview.png')">Додати в кошик</button>
+    </div>
+
+    <div class="product">
+      <img src="7-384x384-removebg-preview.png" alt="Хачапурі з капустою">
+      <h3>Хачапурі з капустою та грибами</h3>
+      <p>Тушкована капуста, печериці та сулугуні</p>
+      <p class="price">80 грн</p>
+      <button class="btn" onclick="addToCart(2,'Хачапурі з капустою та грибами',80,'hachapuri-kapusta.jpg')">Додати в кошик</button>
+    </div>
+
+    <div class="product">
+      <img src="завантаження.png" alt="Хачапурі з картоплею">
+      <h3>Хачапурі з картоплею та грибами</h3>
+      <p>Картопляна начинка та печериці</p>
+      <p class="price">80 грн</p>
+      <button class="btn" onclick="addToCart(3,'Хачапурі з картоплею та грибами',80,'завантаження.png')">Додати в кошик</button>
+    </div>
+
+    <div class="product">
+      <img src="cze-tezh-kubdari--384x384.jpg" alt="Кубдарі">
+      <h3>Кубдарі</h3>
+      <p>Пиріжки з м'ясом та спеціями</cze-tezh-kubdari--384x384.jpgp>
+      <p class="price">70 грн</p>
+      <button class="btn" onclick="addToCart(4,'Кубдарі',70,'cze-tezh-kubdari--384x384.jpg')">Додати в кошик</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- ЛОКАЦІЇ -->
+<section id="locations">
+  <h2>Локації</h2>
+  <ul>
+    <li>Львів, вул. Городоцька</li>
+    <li>Івано-Франківськ, центр</li>
+    <li>Тернопіль, ТЦ “Сільпо”</li>
+    <li>Київ, вул. Хрещатик</li>
+  </ul>
+  <button class="btn">Показати на мапі</button>
+</section>
+
+<!-- КОШИК -->
+<section id="cart-section">
+  <h2>Ваш кошик</h2>
+  <div class="cart-items"></div>
+  <h3 class="total"></h3>
+  <button class="btn" onclick="openCheckout()">Оформити замовлення</button>
+
+  <div class="checkout" style="display:none;">
+    <h3>Оформлення</h3>
+    <input placeholder="Ім'я"><br><br>
+    <input placeholder="Телефон"><br><br>
+    <button class="btn" onclick="confirmOrder()">Підтвердити</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>📞 +38 (063) 889‑61‑45 | ✉️ gbread.franch@gmail.com</p>
+</footer>
+
+<script src="cart.js"></script>
+<script src="cart-page.js"></script>
+</body>
+</html>
